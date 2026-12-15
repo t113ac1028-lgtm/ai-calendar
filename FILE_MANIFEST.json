@@ -1,0 +1,205 @@
+{
+  "description": "Only ai-calendar static web app, documentation and synthetic browser test screenshots. Git internals, personal files and credentials excluded.",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 100,
+      "sha256": "d10f8939f40959025c3392b2b80c1203c51a4855daaf4d041dfddbbf8092f594"
+    },
+    {
+      "path": ".nojekyll",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "css/calendar.css",
+      "bytes": 7072,
+      "sha256": "21c6a17e8f25bf67194b285b7e96e7878405e2635c5fc2d72ccd405c96094d3b"
+    },
+    {
+      "path": "css/demo.css",
+      "bytes": 2171,
+      "sha256": "73947cf912cc3c37dbfcc635aa514ad5889f119cf3ce0cb48187bb03350880a0"
+    },
+    {
+      "path": "css/integration.css",
+      "bytes": 3406,
+      "sha256": "5d86df18cdba04f03f163298cbd926b4973c717a3632758d8241612ac82ced97"
+    },
+    {
+      "path": "css/utilities.css",
+      "bytes": 21861,
+      "sha256": "48e01e0d892311c1fd0a7540171146f4c016fb066bf53d758673d090d9c30db1"
+    },
+    {
+      "path": "DEPLOYMENT.md",
+      "bytes": 2608,
+      "sha256": "9d4d476dfff30ad2bbe01446b7a41eeb35eb1eaac36a1bc54d948b99c534d11a"
+    },
+    {
+      "path": "DEPLOYMENT_STATUS.md",
+      "bytes": 365,
+      "sha256": "a2117fd6ab4dc3c57a08dc1531a5e257bfda108fe1333e7a6a094fadc57d8977"
+    },
+    {
+      "path": "DevelopmentScreenshots/demo-test-results.json",
+      "bytes": 4023,
+      "sha256": "2b4765f9f5fc39437d0854570fb7cabfbb2392e844b891aec5cf5b5ec2ab5d7f"
+    },
+    {
+      "path": "DevelopmentScreenshots/Demo_After_Reload.png",
+      "bytes": 146953,
+      "sha256": "2875d839def99af31b2f9231597e10401414d3ea3a5a67e7c18a8c514d4b25b5"
+    },
+    {
+      "path": "DevelopmentScreenshots/Demo_AI_Before_Join.png",
+      "bytes": 197791,
+      "sha256": "8d98e8a2dbbaec0a4fecae22166dee83b712d79e2fbb1a2f725056c4e230803a"
+    },
+    {
+      "path": "DevelopmentScreenshots/Demo_AI_Joined.png",
+      "bytes": 157476,
+      "sha256": "07584f5c9c457a0b24e00ac8d57786797dac7270f533786dbc4ce37c9ccbdb82"
+    },
+    {
+      "path": "DevelopmentScreenshots/Demo_Browser_Console.png",
+      "bytes": 337823,
+      "sha256": "0deed73d73bb758952aeb233ae9eb1ab84746d7d5eb123e18a257d7720a73090"
+    },
+    {
+      "path": "DevelopmentScreenshots/Demo_Cross_Month.png",
+      "bytes": 154272,
+      "sha256": "a773c3548fa8cd77b9f6f87dc622d0f3f3625db979db08356189055dd9a494d8"
+    },
+    {
+      "path": "DevelopmentScreenshots/Demo_Cross_Year_Early.png",
+      "bytes": 156357,
+      "sha256": "1b137d031ef7fb83df76b9d1187bbfa545d10fba416fda8c02ea19bbc4bbac68"
+    },
+    {
+      "path": "DevelopmentScreenshots/Demo_Desktop_Initial.png",
+      "bytes": 141715,
+      "sha256": "eee5de1537e0bff1518b0f342daaf6e1f78ebe3d5f2c42033434079857bb3ff0"
+    },
+    {
+      "path": "DevelopmentScreenshots/Demo_Desktop_Month.png",
+      "bytes": 177690,
+      "sha256": "d9fd0e102dec23cc5ea646db8b2aae13cf84b1d005e70f7d0dda6047a468a7d8"
+    },
+    {
+      "path": "DevelopmentScreenshots/Demo_Mobile.png",
+      "bytes": 135307,
+      "sha256": "47feef8697514b580f2fa8bbaa6227bac16083d9bfa7bd85b74e2ee2c16b21ab"
+    },
+    {
+      "path": "DevelopmentScreenshots/Demo_Mobile_AI_Card.png",
+      "bytes": 144898,
+      "sha256": "486c121a95853faa2c65fbec4e54cce4278768384a1bbb7aaa4bd4f3601bea1a"
+    },
+    {
+      "path": "DevelopmentScreenshots/Demo_Mobile_Weekend.png",
+      "bytes": 126312,
+      "sha256": "472325be356ee04a0e957fa4d1f6fef76188914f0d6a55643c43dc36f167106e"
+    },
+    {
+      "path": "DevelopmentScreenshots/Demo_Notification_Queue.png",
+      "bytes": 200093,
+      "sha256": "6dbf27897bf742695fc6bcca523bd6bfff90c1b5b767e0528e1745a7b7e76351"
+    },
+    {
+      "path": "DevelopmentScreenshots/Demo_Reset.png",
+      "bytes": 149880,
+      "sha256": "1ec489be84a439492a7372cfab35c5a9f512fa897bf7ba03b8ddf6049da632ac"
+    },
+    {
+      "path": "DevelopmentScreenshots/Demo_Time_Conflict.png",
+      "bytes": 218806,
+      "sha256": "d81c6bb68e6975b9c2cff4a6c9cc8099278a7a8f60cccb68f0e501f6f0837540"
+    },
+    {
+      "path": "DevelopmentScreenshots/Demo_Year_Puzzle.png",
+      "bytes": 274605,
+      "sha256": "5ea5930624a52e78cd3ef57d4e46875198ed70192cb2f3478c15cc14eebb7c72"
+    },
+    {
+      "path": "DevelopmentScreenshots/index.html",
+      "bytes": 3186,
+      "sha256": "c82317d9d7bc5170c205c4e364c3c4c5d93ea06321d2ddca8cf46d345a04e958"
+    },
+    {
+      "path": "index.html",
+      "bytes": 27609,
+      "sha256": "3748530fe6189641f260d9eb69562c1287cd9b871af90a972a7d14f87bc0f3b0"
+    },
+    {
+      "path": "INTEGRATION.md",
+      "bytes": 8441,
+      "sha256": "1f82c4ed7c392ed557bd3c94b2cebbf9edc46f86ae2a1277b7a0332c88f17fc5"
+    },
+    {
+      "path": "js/ai-receiver.js",
+      "bytes": 4494,
+      "sha256": "724f1e132af72e16f7e43123f5e3a4fbdc6853d78879dc920df827a583d78cc0"
+    },
+    {
+      "path": "js/api-client.js",
+      "bytes": 3477,
+      "sha256": "46c482d28ecf883e903145cb4a907d0c6b2ee2171589fa534673b9d5aa3fc67e"
+    },
+    {
+      "path": "js/calendar.js",
+      "bytes": 62342,
+      "sha256": "1af924079d9c2bd2551c016011d71e4a79f71060313ce6d3fccd16abe49a63a1"
+    },
+    {
+      "path": "js/config.js",
+      "bytes": 490,
+      "sha256": "1efd2409b2b4a54c32ca2083eaade3916025a1cde7dda8ebce1e64f3ec6c9271"
+    },
+    {
+      "path": "js/date-tools.js",
+      "bytes": 1914,
+      "sha256": "36780f76fca952722455f69f695d3e336449ff8b462c8f13f73b910457a4eea6"
+    },
+    {
+      "path": "js/demo-launcher.js",
+      "bytes": 4600,
+      "sha256": "7d68b20bdfe36ad92b959cd152e2c85f2f2d76ecdb91385494ac42cef7100ac5"
+    },
+    {
+      "path": "js/demo.js",
+      "bytes": 3023,
+      "sha256": "373e96923a44bcc81d245d182168920321393c74c4327d622ffa06e796307972"
+    },
+    {
+      "path": "js/event-manager.js",
+      "bytes": 4890,
+      "sha256": "e15c87eff13ca61b339a41d8d707708222ad6646ba0365cfe14ec280e326ac29"
+    },
+    {
+      "path": "js/notification-manager.js",
+      "bytes": 1177,
+      "sha256": "a06a89f245f8de4a9068979c1aa0622ab35f0789582498b6cfc953889cc1c1b4"
+    },
+    {
+      "path": "js/storage.js",
+      "bytes": 594,
+      "sha256": "2074b5d55d8cf02f9edf2c61560a27b0aa3565622b7e44f0bd6b81a8bc7d01a1"
+    },
+    {
+      "path": "js/ui-adapter.js",
+      "bytes": 8590,
+      "sha256": "469f0ba69267bcfc233202ab3dca21bbdc61ebfe69f0a77b46efeaaaca2ed936"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2997,
+      "sha256": "5abecf51868f1108245eddce5f3273fffb52019ac5763bd0c878f0d79846db44"
+    },
+    {
+      "path": "TEST_REPORT.md",
+      "bytes": 2477,
+      "sha256": "68fd24681b63e75a5a8414700e8c39e4e22f5e4a5138c11c6c21c726a02d6154"
+    }
+  ]
+}

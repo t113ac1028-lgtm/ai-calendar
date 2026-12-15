@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>開發測試版 Demo｜日常 Daily Routine AI 行事曆</title>
+  <!-- Static utility CSS generated from the original Tailwind styles; no CDN required. -->
+  <link rel="stylesheet" href="./css/utilities.css">
+
+  <link rel="stylesheet" href="./css/calendar.css">
+  <link rel="stylesheet" href="./css/integration.css">
+  <link rel="stylesheet" href="./css/demo.css">
+</head>
+<body class="min-h-screen flex flex-col bg-white text-[#111111]">
+
+  <!-- =====================================================================
+       1. Top Collage Masthead (2026–2028 Year Pills, Card-Stack Month Trigger, Views)
+       ===================================================================== -->
+  <div class="demo-ribbon" role="note"><strong>開發測試版 Demo</strong><span>正式聊天室與 AI API 尚未串接</span><span>v0.2.0</span></div>
+  <header class="w-full bg-white border-b border-[#E6E8EC] sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 pt-3 pb-3.5">
+
+      <!-- Top Utility Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <!-- Left Controls: '+', '< Today >', Year Pills, Card-Stack Month Trigger, View Switcher -->
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onclick="openQuickCreateModal()"
+            title="新增行程 (+)"
+            class="zine-outline-pill w-9 h-9 flex items-center justify-center text-lg font-black cursor-pointer"
+          >
+            +
+          </button>
+
+          <div class="zine-outline-pill h-9 px-2 inline-flex items-center gap-1 text-xs font-extrabold">
+            <button
+              type="button"
+              onclick="stepPeriod(-1)"
+              aria-label="上一段期間"
+              class="w-6 h-6 rounded-full hover:bg-black/5 flex items-center justify-center cursor-pointer"
+            >
+              &lt;
+            </button>
+            <button
+              type="button"
+              onclick="jumpToToday()"
+              class="px-2 py-0.5 rounded-full hover:bg-black/5 cursor-pointer"
+            >
+              Today
+            </button>
+            <button
+              type="button"
+              onclick="stepPeriod(1)"
+              aria-label="下一段期間"
+              class="w-6 h-6 rounded-full hover:bg-black/5 flex items-center justify-center cursor-pointer"
+            >
+              &gt;
+            </button>
+          </div>
+
+          <!-- 2026 / 2027 / 2028 Year Switcher -->
+          <div class="zine-outline-pill h-9 p-1 inline-flex items-center gap-0.5 text-xs font-black" id="year-switcher" role="tablist" aria-label="年份切換">
+            <button type="button" data-year-btn="2026" onclick="selectYear(2026)" class="year-tab-btn px-2.5 py-1 rounded-full transition-colors cursor-pointer">2026</button>
+            <button type="button" data-year-btn="2027" onclick="selectYear(2027)" class="year-tab-btn px-2.5 py-1 rounded-full transition-colors cursor-pointer">2027</button>
+            <button type="button" data-year-btn="2028" onclick="selectYear(2028)" class="year-tab-btn px-2.5 py-1 rounded-full transition-colors cursor-pointer">2028</button>
+          </div>
+
+          <!-- Dynamic Card-Stack Month Selector Trigger (Image 1) -->
+          <button
+            type="button"
+            onclick="openMonthCardDeck()"
+            class="h-9 px-3.5 rounded-full border-[1.5px] border-[#111111] bg-[#FFEB14] text-[#111111] text-xs font-black inline-flex items-center gap-1.5 shadow-[2px_2px_0px_#111111] hover:-translate-y-0.5 active:translate-y-0 transition-transform cursor-pointer"
+          >
+            <span>🃏</span>
+            <span id="header-month-deck-label">12月 DEC 卡夾</span>
+            <span class="text-[10px]">⌄</span>
+          </button>
+
+          <!-- Three Views: 週視圖 / 月視圖 / 🧩 年度回顧 -->
+          <div class="zine-outline-pill h-9 p-1 inline-flex items-center gap-0.5 text-xs font-extrabold" role="tablist" aria-label="視圖切換">
+            <button type="button" data-view-btn="week" onclick="switchView('week')" class="view-tab-btn px-2.5 py-1 rounded-full transition-colors cursor-pointer">週視圖</button>
+            <button type="button" data-view-btn="month" onclick="switchView('month')" class="view-tab-btn px-2.5 py-1 rounded-full transition-colors cursor-pointer">月視圖</button>
+            <button type="button" data-view-btn="year" onclick="switchView('year')" class="view-tab-btn px-2.5 py-1 rounded-full transition-colors cursor-pointer">🧩 年度回顧</button>
+          </div>
+        </div>
+
+        <!-- Right Controls: Search + Reset + AI Card Trigger -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="zine-outline-pill h-9 px-3 inline-flex items-center gap-1.5 w-36 sm:w-44">
+            <span class="text-xs font-bold text-[#111111] select-none">🔍</span>
+            <input
+              id="search-events-input"
+              type="text"
+              oninput="renderActiveView()"
+              placeholder="Search 搜尋..."
+              aria-label="搜尋行程"
+              class="w-full bg-transparent text-xs font-bold text-[#111111] placeholder-[#6E737B] focus:outline-none"
+            />
+          </div>
+
+          <button
+            type="button"
+            onclick="resetAllDemoData()"
+            title="重設 2026–2028 範例資料"
+            class="zine-outline-pill h-9 px-3 text-[11px] font-extrabold cursor-pointer hidden xl:inline-flex items-center"
+          >
+            重設範例
+          </button>
+
+          <button
+            type="button"
+            onclick="triggerNextAiCard()"
+            class="h-9 px-3.5 rounded-full bg-[#111111] text-white text-xs font-extrabold inline-flex items-center gap-1.5 hover:bg-[#262930] active:scale-[0.97] transition-all cursor-pointer"
+          >
+            <span class="text-[#28F514]">✦</span>
+            <span>模擬 AI 建議</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Poster Headline Row -->
+      <div class="relative flex flex-wrap items-center justify-between gap-2 pt-0.5">
+        <div class="relative flex items-center flex-wrap gap-x-2.5 gap-y-1">
+          <span class="hidden sm:inline-block w-2.5 h-2.5 rounded-full bg-[#FFEB14] border border-[#111111]"></span>
+          <span class="poster-display text-xl sm:text-3xl font-black tracking-tight text-[#111111]">日常</span>
+          <span class="relative inline-block">
+            <span class="poster-display text-2xl sm:text-4xl font-black tracking-tighter text-[#111111] uppercase">
+              Daily Routine
+            </span>
+            <span class="block h-1.5 w-full bg-[#28F514] -mt-1 rounded-full"></span>
+          </span>
+          <span class="poster-display text-xl sm:text-3xl font-black tracking-tight text-[#111111]">日常</span>
+
+          <span
+            id="masthead-year-sticker"
+            class="px-2.5 py-0.5 text-xs font-black uppercase bg-[#FF52D9] text-[#111111] border-[1.5px] border-[#111111] -rotate-2 shadow-[2px_2px_0px_#111111]"
+          >
+            YR 2026
+          </span>
+        </div>
+
+        <div class="text-[11px] font-bold text-[#6E737B] flex items-center gap-2">
+          <span>點擊上方黃色卡夾切換月份 · 點擊「🧩 年度回顧」查看比例拼圖</span>
+        </div>
+      </div>
+
+    </div>
+  <div id="integration-status-bar" class="integration-status-bar"><span id="api-status" role="status">尚未設定 API</span><label>資料區 <select id="data-mode"><option value="production">正式資料</option><option value="test">測試資料</option></select></label><span id="timezone-label"></span><button type="button" id="test-panel-toggle" class="zine-outline-pill">JSON / 串接設定</button></div></header>
+
+  <!-- =====================================================================
+       2. Main Workspace (Week View / Month View / Puzzle Year Review)
+       ===================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-2.5 sm:px-6 py-4 flex flex-col">
+
+    <!-- Sub-header: Active Period Title (Click Month Title also opens Card Deck!) -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
+      <div class="flex items-baseline gap-3">
+        <button
+          type="button"
+          onclick="openMonthCardDeck()"
+          title="點擊開啟動態月份卡夾"
+          class="group inline-flex items-baseline gap-2 text-left cursor-pointer"
+        >
+          <h1 id="period-main-title" class="poster-display text-2xl sm:text-3xl font-black text-[#111111] group-hover:underline">
+            December 2026
+          </h1>
+          <span class="px-2 py-0.5 rounded-full border border-[#111111] bg-[#F4F5F7] group-hover:bg-[#FFEB14] text-[10px] font-black transition-colors">
+            切換卡夾 ⇅
+          </span>
+        </button>
+        <span id="period-sub-badge" class="text-xs font-extrabold text-[#E62E2D] italic">
+          12月 · W51
+        </span>
+      </div>
+
+      <!-- Quick Action Shortcut to Year Puzzle Review -->
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="btn-quick-puzzle-toggle"
+          onclick="togglePuzzleReviewShortcut()"
+          class="px-3 py-1 rounded-full border-[1.5px] border-[#111111] bg-[#D2F832] text-[#111111] text-xs font-black hover:brightness-95 transition-all cursor-pointer"
+        >
+          🧩 查看 2026 拼圖年度回顧
+        </button>
+      </div>
+    </div>
+
+    <section id="demo-lab" class="demo-lab" aria-label="一鍵互動測試">
+      <div class="demo-lab-heading"><h2>✦ 一鍵體驗 AI 行事曆</h2><span>全部使用模擬資料，不會呼叫正式 AI</span></div>
+      <p>點選案例 → 檢查右下角 AI 建議 → 選擇加入或忽略。收到建議時不會直接新增活動。</p>
+      <div id="demo-scenario-buttons" class="demo-scenarios"></div>
+      <p class="demo-help">衝突案例：先加入第一筆，第二張建議會顯示時間衝突。手機週／月格線可左右滑動。</p>
+      <div class="demo-lab-actions"><button id="demo-reset" type="button" class="zine-outline-pill">重設測試資料（清空）</button><button id="demo-rich-data" type="button" class="zine-outline-pill">載入原始豐富範例</button><span id="demo-queue-status" role="status"></span></div>
+      <p id="demo-scenario-result" role="status" aria-live="polite">選一個案例開始；不需要輸入 JSON。</p>
+      <details class="demo-progress"><summary>已完成／待串接功能</summary><p><strong>已完成：</strong>週／月／年度視圖、年月切換、行程新增編輯刪除、AI 通知佇列、加入／忽略／復原、衝突與去重、重整保留資料、測試重設。</p><p><strong>尚未串接：</strong>正式聊天室、AI 分析服務、正式 API、多人及跨裝置同步。資料只儲存在目前瀏覽器。</p></details>
+    </section>
+    <!-- VIEW 1: WEEK VIEW (7-Day Kinetic Sticker Timeline) -->
+    <section id="section-week-view" class="flex-1 bg-white border border-[#E6E8EC] rounded-xl overflow-hidden flex flex-col">
+      <div class="overflow-x-auto flex-1 flex flex-col">
+        <div class="min-w-[820px] flex-1 flex flex-col">
+          <div id="week-day-header" class="grid border-b border-[#E6E8EC] bg-white sticky top-0 z-20"></div>
+          <div id="week-scroll-container" class="relative overflow-y-auto flex-1 max-h-[65vh] bg-white">
+            <div id="week-time-grid" class="relative grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: MONTH VIEW (Editorial Grid MON–SUN) -->
+    <section id="section-month-view" class="hidden flex-1 bg-white border border-[#E6E8EC] rounded-xl overflow-hidden flex flex-col">
+      <div class="overflow-x-auto flex-1 flex flex-col">
+        <div class="min-w-[720px] flex-1 flex flex-col">
+          <div class="grid grid-cols-7 border-b border-[#E6E8EC] bg-white">
+            <div class="py-2.5 px-2 text-center text-xs font-black border-r border-[#E6E8EC]">MON 週一</div>
+            <div class="py-2.5 px-2 text-center text-xs font-black border-r border-[#E6E8EC]">TUE 週二</div>
+            <div class="py-2.5 px-2 text-center text-xs font-black border-r border-[#E6E8EC]">WED 週三</div>
+            <div class="py-2.5 px-2 text-center text-xs font-black border-r border-[#E6E8EC]">THU 週四</div>
+            <div class="py-2.5 px-2 text-center text-xs font-black border-r border-[#E6E8EC]">FRI 週五</div>
+            <div class="py-2.5 px-2 text-center text-xs font-black border-r border-[#E6E8EC] text-[#4D8BFF]">SAT 週六</div>
+            <div class="py-2.5 px-2 text-center text-xs font-black text-[#E62E2D]">SUN 週日</div>
+          </div>
+          <div id="month-days-grid" class="grid grid-cols-7 flex-1 bg-white"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: PROPORTIONAL PUZZLE YEAR REVIEW (Inspired by Image 2) -->
+    <section id="section-year-view" class="hidden flex-1 flex flex-col gap-4">
+      <!-- Top Summary Strip for Year Review -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-[#F8FAFC] border-[1.5px] border-[#111111] rounded-2xl px-4 py-3">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="px-3 py-1 rounded-full bg-[#0F172A] text-[#D2F832] text-xs font-black tracking-wide">
+            🧩 PROPORTIONAL PUZZLE REVIEW
+          </span>
+          <p class="text-xs font-bold text-[#334155]">
+            色塊面積與長度隨該月行程數量自動縮放——<strong>行程越多色塊越大越長，行程越少越精巧</strong>。點擊任一拼圖塊可直接進入該月！
+          </p>
+        </div>
+
+        <div id="year-review-stats-pills" class="flex items-center gap-2 text-xs font-black">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Dark-Framed Interlocking Puzzle Grid (Matches Image 2's Bento Puzzle Visuals) -->
+      <div class="puzzle-bento-frame">
+        <div id="puzzle-year-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 grid-flow-dense">
+          <!-- Dynamically sized & interlocked 12 Month Puzzle Blocks rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+  <details id="integration-panel" class="integration-panel"><summary>✦ JSON 測試與串接狀態</summary><p id="mode-explanation"></p><div id="json-test-tools"><label>測試案例 <select id="test-case-select"></select></label><label for="ai-json-input">AI JSON（僅寫入測試資料區）</label><textarea id="ai-json-input" rows="8" spellcheck="false"></textarea><div class="integration-actions"><button id="json-test-submit" class="btn-join-sticker" type="button">送出測試 JSON</button><button id="demo-seed-load" class="zine-outline-pill" type="button">載入原始示範行程</button></div></div><p id="json-test-result" role="status"></p><p>正式 API 尚待 B 組員提供；未設定 Endpoint 時不會發送請求。</p><label>顯示時區 <select id="timezone-select"><option value="">瀏覽器所在地</option><option value="Asia/Taipei">Asia/Taipei</option><option value="UTC">UTC</option><option value="America/Los_Angeles">America/Los_Angeles</option></select></label><p id="integration-error" class="integration-error" role="alert"></p></details></main>
+
+  <!-- =====================================================================
+       3. Dynamic Stacked Card Deck Month Selector Overlay (Inspired by Image 1)
+       ===================================================================== -->
+  <div
+    id="month-deck-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-label="動態月份卡夾選單"
+    class="fixed inset-0 z-50 hidden bg-white/88 backdrop-blur-md flex-col justify-between p-4 sm:p-6 animate-deck-in"
+  >
+    <!-- Top Header inside Card Deck (Matches "Manage Your Cards" in Image 1) -->
+    <div class="max-w-xl w-full mx-auto flex items-start justify-between pt-1">
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span class="px-2.5 py-0.5 rounded-full bg-[#111111] text-[#D2F832] text-[10px] font-black uppercase tracking-wider">
+            WALLET STACK · <span id="deck-year-badge">2026</span>
+          </span>
+          <span class="text-xs font-bold text-[#64748B]">滾動滑鼠 / 上下鍵 / 點擊卡片抽換</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight leading-none text-[#111111]">
+          Select
+          <span class="block text-[#94A3B8]">Your Month</span>
+        </h2>
+      </div>
+
+      <button
+        type="button"
+        onclick="closeMonthCardDeck()"
+        aria-label="關閉月份卡夾"
+        class="w-10 h-10 rounded-full border-[1.5px] border-[#111111] bg-white text-base font-black flex items-center justify-center hover:bg-[#111111] hover:text-white transition-colors cursor-pointer"
+      >
+        ⌄
+      </button>
+    </div>
+
+    <!-- Center 3D Perspective Stacked Card Deck Stage -->
+    <div
+      id="wallet-deck-stage"
+      onwheel="handleDeckWheel(event)"
+      class="wallet-stage relative flex-1 w-full max-w-2xl mx-auto my-2 flex items-center justify-center overflow-hidden"
+    >
+      <!-- 12 Stacked Month Cards rendered & animated by JS -->
+    </div>
+
+    <!-- Bottom Circular Controls (Matches Image 1's Left / Center '+' / Right circular buttons) -->
+    <div class="max-w-md w-full mx-auto pb-2 flex items-center justify-around">
+      <button
+        type="button"
+        onclick="stepDeckCard(-1)"
+        title="上一張月份卡 (↑)"
+        class="w-12 h-12 rounded-full border border-dashed border-[#94A3B8] bg-white hover:border-[#111111] flex items-center justify-center text-base font-black text-[#111111] transition-colors cursor-pointer"
+      >
+        ↑
+      </button>
+
+      <button
+        type="button"
+        onclick="confirmDeckMonthSelection()"
+        class="flex flex-col items-center gap-1 group cursor-pointer"
+      >
+        <span class="w-12 h-12 rounded-full bg-[#111111] text-[#28F514] group-hover:scale-105 transition-transform flex items-center justify-center text-lg font-black shadow-md">
+          ✓
+        </span>
+        <span id="deck-confirm-caption" class="text-xs font-black text-[#111111]">進入 12月 DEC</span>
+      </button>
+
+      <button
+        type="button"
+        onclick="stepDeckCard(1)"
+        title="下一張月份卡 (↓)"
+        class="w-12 h-12 rounded-full border border-dashed border-[#94A3B8] bg-white hover:border-[#111111] flex items-center justify-center text-base font-black text-[#111111] transition-colors cursor-pointer"
+      >
+        ↓
+      </button>
+    </div>
+  </div>
+
+  <!-- Bottom-Left Undo Toast -->
+  <div id="toast-bar" class="fixed bottom-4 left-4 z-40 hidden">
+    <div class="px-4 py-2 rounded-full bg-[#111111] text-white border-2 border-[#111111] shadow-md flex items-center gap-3 text-xs font-extrabold">
+      <span id="toast-message">已更新行事曆</span>
+      <button
+        id="toast-undo-btn"
+        type="button"
+        onclick="undoLastSuggestionAction()"
+        class="px-2.5 py-0.5 rounded-full bg-[#FFEB14] text-[#111111] text-[11px] font-black cursor-pointer hover:brightness-95"
+      >
+        復原 ↺
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       4. Floating AI Suggestion Sticker Card (Bottom-Right)
+       ===================================================================== -->
+  <aside
+    id="ai-card-container"
+    aria-live="polite"
+    class="fixed bottom-4 right-4 z-40 w-[calc(100vw-2rem)] max-w-[380px] hidden"
+  >
+    <div id="ai-card-box" class="ai-collage-card p-4">
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="px-2.5 py-0.5 rounded-full bg-[#111111] text-[#28F514] text-[11px] font-black tracking-wide">
+            ✦ AI 行程建議
+          </span>
+          <span
+            id="ai-card-tag"
+            class="px-2 py-0.5 rounded-full bg-[#FF52D9] text-[#111111] border border-[#111111] text-[10px] font-black -rotate-1"
+          >
+            跨年智慧偵測
+          </span>
+        </div>
+
+        <button
+          type="button"
+          onclick="handleIgnoreAiCard()"
+          aria-label="關閉 AI 建議"
+          class="w-6 h-6 rounded-full border border-[#111111] text-xs font-black flex items-center justify-center hover:bg-[#111111] hover:text-white transition-colors cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="mb-2.5">
+        <div id="ai-card-time" class="stretched-time-stamp text-sm text-[#111111] mb-1">
+          2026/12/17 (THU) · 14:00–15:30
+        </div>
+        <h2 id="ai-card-title" class="text-base font-black leading-snug text-[#111111]">
+          設計系統與拼貼版面確認
+        </h2>
+        <p id="ai-card-desc" class="text-xs font-semibold leading-relaxed text-[#4A4E56] mt-1">
+          偵測到組員剛確認週四下午討論視覺方向，目前該時段為空檔，建議排入 90 分鐘。
+        </p>
+      </div>
+
+      <p id="ai-card-source" class="integration-source"></p><p id="ai-card-estimate" class="integration-source"></p><p id="ai-card-error" class="integration-error" role="alert"></p><details id="ai-card-edit" class="suggestion-edit"><summary>確認／修改日期、時間與貼紙</summary><label>名稱<input id="suggestion-title" class="integration-input"></label><label>日期<input type="date" id="suggestion-date" min="0100-01-01" max="9999-12-31" class="integration-input"></label><div class="integration-two"><label>開始時間<input type="time" step="60" id="suggestion-time" class="integration-input"></label><label>結束時間<input type="time" step="60" id="suggestion-end-time" class="integration-input"></label></div><label>結束日期<input type="date" id="suggestion-end-date" min="0100-01-01" max="9999-12-31" class="integration-input"></label><label>貼紙顏色<select id="suggestion-color" class="integration-input"></select></label></details><div class="mb-3.5 px-2.5 py-1.5 rounded-lg bg-[#F7F8FA] border border-[#E6E8EC] flex items-center justify-between text-[11px] font-extrabold text-[#111111]">
+        <span id="ai-card-conflict">✓ 時段空檔 · 無衝突</span>
+        <span id="ai-card-target-color" class="px-2 py-0.5 rounded bg-[#28F514] border border-[#111111] text-[10px] font-black">
+          螢光綠貼片
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="btn-ai-ignore"
+          type="button"
+          onclick="handleIgnoreAiCard()"
+          class="btn-ignore-sticker min-h-[40px] px-4 py-2 text-xs cursor-pointer"
+        >
+          忽略
+        </button>
+
+        <button
+          id="btn-ai-join"
+          type="button"
+          onclick="handleJoinAiCard()"
+          class="btn-join-sticker flex-1 min-h-[40px] px-4 py-2 text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+        >
+          <span id="btn-ai-join-symbol">＋</span>
+          <span id="btn-ai-join-label">加入行事曆</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       5. Quick Add / Edit Event Modal (Supports 2026-01-01 ~ 2028-12-31)
+       ===================================================================== -->
+  <div id="quick-event-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/35 p-4">
+    <div class="w-full max-w-sm bg-white border-[2.5px] border-[#111111] shadow-[6px_6px_0px_#111111] rounded-2xl p-5">
+      <div class="flex items-center justify-between mb-3.5">
+        <h3 id="qmodal-heading" class="text-base font-black text-[#111111]">新增日常色塊行程</h3>
+        <button type="button" onclick="closeQuickModal()" class="w-7 h-7 rounded-full border border-[#111111] text-xs font-black hover:bg-[#111111] hover:text-white cursor-pointer">✕</button>
+      </div>
+
+      <p id="qmodal-error" class="integration-error" role="alert"></p><div class="space-y-3 text-xs"><label class="block font-extrabold">描述<textarea id="qmodal-description" class="integration-input" rows="2"></textarea></label>
+        <div>
+          <label class="block font-extrabold mb-1">行程標題（中英皆可）</label>
+          <input
+            id="qmodal-title"
+            type="text"
+            placeholder="例如：年度提案/Annual Pitch"
+            class="w-full px-3 py-2 rounded-xl border-[1.5px] border-[#111111] font-bold focus:outline-none focus:bg-[#FAFDF8]"
+          />
+        </div>
+
+        <div>
+          <label class="block font-extrabold mb-1">日期</label>
+          <input
+            id="qmodal-date"
+            type="date"
+            min="0100-01-01"
+            max="9999-12-31"
+            class="w-full px-3 py-2 rounded-xl border-[1.5px] border-[#111111] bg-white font-bold focus:outline-none"
+          />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-extrabold mb-1">開始時間</label>
+            <input type="time" step="60" id="qmodal-start-hour" class="w-full px-3 py-2 rounded-xl border-[1.5px] border-[#111111] bg-white font-bold focus:outline-none">
+          </div>
+          <div>
+            <label class="block font-extrabold mb-1">持續時長</label>
+            <input type="number" min="0.0166666667" max="48" step="any" value="1.5" id="qmodal-duration" class="w-full px-3 py-2 rounded-xl border-[1.5px] border-[#111111] bg-white font-bold focus:outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-extrabold mb-1.5">貼紙色塊（含左側粗色條）</label>
+          <div id="qmodal-palette-grid" class="grid grid-cols-4 gap-1.5"></div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 mt-5 pt-3 border-t border-[#E6E8EC]">
+        <button
+          id="qmodal-delete-btn"
+          type="button"
+          onclick="deleteQuickEvent()"
+          class="hidden px-3 py-1.5 rounded-full border border-[#FF5757] text-[#FF5757] text-xs font-extrabold hover:bg-[#FF5757] hover:text-white cursor-pointer"
+        >
+          刪除
+        </button>
+        <div class="flex items-center gap-2 ml-auto">
+          <button type="button" onclick="closeQuickModal()" class="btn-ignore-sticker px-3.5 py-1.5 text-xs cursor-pointer">取消</button>
+          <button type="button" onclick="saveQuickEvent()" class="btn-join-sticker px-4 py-1.5 text-xs cursor-pointer">儲存色塊</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/date-tools.js"></script>
+  <script src="./js/storage.js"></script>
+  <script src="./js/event-manager.js"></script>
+  <script src="./js/ai-receiver.js"></script>
+  <script src="./js/notification-manager.js"></script>
+  <script src="./js/api-client.js"></script>
+  <script src="./js/calendar.js"></script>
+  <script src="./js/ui-adapter.js"></script>
+  <script src="./js/demo.js"></script>
+  <script src="./js/demo-launcher.js"></script>
+</body>
+</html>
