@@ -1,0 +1,196 @@
+{
+  "checks": [
+    {
+      "name": "Repository subpath loads default index.html",
+      "pass": true
+    },
+    {
+      "name": "Default mode is isolated Demo",
+      "pass": true
+    },
+    {
+      "name": "Development label is visible",
+      "pass": true
+    },
+    {
+      "name": "Unconnected API clearly disclosed",
+      "pass": true
+    },
+    {
+      "name": "Eight one-click cases available",
+      "pass": true
+    },
+    {
+      "name": "No fictional activities added automatically",
+      "pass": true
+    },
+    {
+      "name": "All resource paths are relative",
+      "pass": true
+    },
+    {
+      "name": "One-click scenario opens original AI card",
+      "pass": true
+    },
+    {
+      "name": "No automatic event before Join",
+      "pass": true
+    },
+    {
+      "name": "Join inserts correct date/time",
+      "pass": true
+    },
+    {
+      "name": "Demo event persists after reload",
+      "pass": true
+    },
+    {
+      "name": "Month view shows accepted activity",
+      "pass": true
+    },
+    {
+      "name": "Manual edit works",
+      "pass": true
+    },
+    {
+      "name": "Search still works",
+      "pass": true
+    },
+    {
+      "name": "Manual delete works",
+      "pass": true
+    },
+    {
+      "name": "Manual create preserves minute precision",
+      "pass": true
+    },
+    {
+      "name": "Year controls support future years",
+      "pass": true
+    },
+    {
+      "name": "Month controls work",
+      "pass": true
+    },
+    {
+      "name": "Year puzzle has 12 tiles",
+      "pass": true
+    },
+    {
+      "name": "Week view remains available",
+      "pass": true
+    },
+    {
+      "name": "Reset clears only test state",
+      "pass": true
+    },
+    {
+      "name": "Three cards queued",
+      "pass": true
+    },
+    {
+      "name": "Ignore does not add activity",
+      "pass": true
+    },
+    {
+      "name": "Undo restores ignored suggestion",
+      "pass": true
+    },
+    {
+      "name": "Conflict scenario queues two unconfirmed events",
+      "pass": true
+    },
+    {
+      "name": "Actual conflict computed",
+      "pass": true
+    },
+    {
+      "name": "User can choose to accept conflict",
+      "pass": true
+    },
+    {
+      "name": "Same day supports multiple activities",
+      "pass": true
+    },
+    {
+      "name": "Duplicate payload produces one suggestion",
+      "pass": true
+    },
+    {
+      "name": "Accepted external ID stays deduplicated",
+      "pass": true
+    },
+    {
+      "name": "Casual chat produces no card or event",
+      "pass": true
+    },
+    {
+      "name": "Next month event lands on exact date",
+      "pass": true
+    },
+    {
+      "name": "Cross year early event lands correctly",
+      "pass": true
+    },
+    {
+      "name": "Explicit production mode works",
+      "pass": true
+    },
+    {
+      "name": "Production has no test scenarios",
+      "pass": true
+    },
+    {
+      "name": "Production data stays empty",
+      "pass": true
+    },
+    {
+      "name": "Rich demo data explicitly loadable",
+      "pass": true
+    },
+    {
+      "name": "Mobile page fits viewport",
+      "pass": true
+    },
+    {
+      "name": "All cases remain available on mobile",
+      "pass": true
+    },
+    {
+      "name": "Mobile AI card stays on screen",
+      "pass": true
+    },
+    {
+      "name": "Mobile grid can reach Sunday",
+      "pass": true
+    },
+    {
+      "name": "No CDN or external API requested",
+      "pass": true
+    },
+    {
+      "name": "No failed resource requests",
+      "pass": true
+    },
+    {
+      "name": "No JavaScript errors",
+      "pass": true
+    },
+    {
+      "name": "No console errors",
+      "pass": true
+    },
+    {
+      "name": "Actual DevTools console connected",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [],
+  "networkFailures": [],
+  "requestsOutsideSite": 0,
+  "passed": 46,
+  "failed": 0,
+  "basePathTested": "/ai-calendar/",
+  "deployment": "Public GitHub Pages deployment tested at https://t113ac1028-lgtm.github.io/ai-calendar/"
+}

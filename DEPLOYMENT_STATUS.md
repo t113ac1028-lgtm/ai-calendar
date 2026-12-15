@@ -7,6 +7,11 @@
 已透過GitHub Desktop成功發佈獨立公開Repository，並確認遠端main已有網站內容：
 https://github.com/t113ac1028-lgtm/ai-calendar
 
-GitHub Desktop已登入；目前操作用的GitHub網頁尚未登入，因此尚未啟用Pages。請在此Repository的Settings → Pages，選Deploy from a branch、main、/ (root)，按Save。實際網站網址以部署完成後Pages顯示為準；目前沒有宣稱網站已上線。
+2026-12-15已成功啟用GitHub Pages，來源為main分支根目錄，強制HTTPS。已在Pages設定頁確認「Your site is live」，並實際開啟公開網站：
+https://t113ac1028-lgtm.github.io/ai-calendar/
+
+首次成功部署紀錄：https://github.com/t113ac1028-lgtm/ai-calendar/actions/runs/49475978326
+
+網站由GitHub代管，使用者的電腦關機後仍可存取，不依賴本機伺服器。實際公開網站測試結果見DevelopmentScreenshots/live-test-results.json；Live_開頭的截圖均來自公開網站。
 
 正式聊天室及AI API尚未串接。所有Demo事件為合成資料，資料僅保存在使用者自己的瀏覽器。

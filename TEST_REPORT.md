@@ -56,3 +56,9 @@
 ## 範圍
 
 保留原功能並新增八組一鍵Demo案例；未連接正式聊天室或AI API，沒有多人同步。手機是瀏覽器尺寸模擬，尚未實機驗證Safari／Android。部署狀態見DEPLOYMENT_STATUS.md，不以本機測試代替正式上線驗證。
+
+## 公開網站部署後驗證
+
+已在 https://t113ac1028-lgtm.github.io/ai-calendar/ 重跑相同46項互動檢查，全部通過。JavaScript及Console錯誤0、失敗請求0。公開網站截圖以Live_開頭；原有Demo_截圖為本機子路徑測試。手機為390×844瀏覽器模擬，桌面1440×1100。
+
+

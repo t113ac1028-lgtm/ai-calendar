@@ -1,5 +1,9 @@
 # AI Calendar — 開發測試版 Demo
 
+公開互動網站：https://t113ac1028-lgtm.github.io/ai-calendar/
+
+Repository：https://github.com/t113ac1028-lgtm/ai-calendar
+
 純 HTML/CSS/JavaScript 互動測試網站。首頁為 `index.html`，CSS、JavaScript與截圖使用相對路徑；無需Unity、WebGL、Node、CDN或本機伺服器即可部署在GitHub Pages上執行。
 
 保留 Daily Routine 原有白底黑框、螢光貼紙、月份卡夾及年度拼圖設計。
